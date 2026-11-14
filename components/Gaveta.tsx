@@ -1,5 +1,6 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 // gaveta na lateral direita: é onde abrem os detalhes de tudo (tarefa, entrega, reunião, memória)
 export function Gaveta({ titulo, onFechar, children }: { titulo: string; onFechar: () => void; children: React.ReactNode }) {
@@ -8,7 +9,11 @@ export function Gaveta({ titulo, onFechar, children }: { titulo: string; onFecha
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [onFechar]);
-  return (
+  // vai direto para o body: dentro de um pai com isolation/z-index a gaveta ficava por baixo dos cards
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
+  if (!montado) return null;
+  return createPortal(
     <>
       <div className="veu" onClick={onFechar} />
       <aside className="painel vidro gaveta" role="dialog" aria-modal="true" aria-label={titulo}>
@@ -18,6 +23,7 @@ export function Gaveta({ titulo, onFechar, children }: { titulo: string; onFecha
         </div>
         {children}
       </aside>
-    </>
+    </>,
+    document.body
   );
 }
