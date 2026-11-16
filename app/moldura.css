@@ -11,6 +11,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Figtree: a fonte de texto do folga (folga-idvisual, SIL OFL 1.1); entra pelo tema do projeto */
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/Figtree.ttf") format("truetype-variations");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: "JetBrains Mono";
   src: url("/fonts/JetBrainsMono.ttf") format("truetype-variations");

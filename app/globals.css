@@ -553,3 +553,26 @@ details[open] > summary::before, details.arquivados[open] summary::before { tran
 .bilhete-popup .linha { background: var(--papel); padding: var(--m-space-3); }
 a.pessoa-topo { color: inherit; text-decoration: none; cursor: pointer; }
 a.pessoa-topo:hover strong, a.pessoa-topo:focus-visible strong { text-decoration: underline; }
+
+/* sprint agrupada por entrega */
+.entrega-grupo { display: flex; flex-direction: column; gap: var(--m-space-2); margin-top: var(--m-space-4); }
+.entrega-titulo { margin: 0; font-size: var(--m-size-small); font-weight: 600; display: flex; gap: var(--m-space-2); align-items: baseline; }
+
+/* id visual do projeto: a cor da marca preenche o botão principal e o logotipo substitui o nome */
+.tema-projeto .btn:not(.sutil) { background: var(--tema-marca, var(--m-ink)); border-color: var(--tema-marca, var(--m-ink)); color: var(--tema-sobre-marca, var(--m-white)); }
+.tema-projeto .btn:not(.sutil):hover:not(:disabled) { filter: brightness(.96); }
+.tema-projeto .btn.acento:active:not(:disabled) { background: var(--m-crimson-deep); border-color: var(--m-crimson-deep); color: var(--m-white); }
+.logo-projeto { display: block; height: 56px; width: auto; }
+
+/* entregas da sprint: cartões menores que os da tarefa, sem dono; clicar mostra as tarefas como botões */
+.entregas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--m-space-3); align-items: start; }
+.cartao-entrega { width: 100%; display: grid; gap: var(--m-space-2); padding: var(--m-space-3); border: 1px solid var(--m-surface-300); border-radius: var(--m-radius-2); background: var(--m-white); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.cartao-entrega:hover, .cartao-entrega[aria-expanded="true"] { border-color: var(--m-ink); }
+.cartao-entrega h3 { margin: 0; font-size: var(--m-size-small); font-weight: 600; }
+.entrega-progresso { height: 4px; background: var(--m-surface-200, #ececf0); border-radius: 2px; overflow: hidden; }
+.entrega-progresso > span { display: block; height: 100%; background: var(--tema-marca, var(--m-crimson)); }
+.entrega-tarefas { display: flex; flex-direction: column; gap: var(--m-space-3); }
+.entrega-subtitulo { margin: var(--m-space-2) 0 0; font-size: var(--m-size-small); font-weight: 500; color: var(--m-ink-muted); display: flex; gap: var(--m-space-2); align-items: baseline; }
+.filtro-grupo { display: flex; gap: var(--m-space-2); flex-wrap: wrap; }
+.filtro-grupo .btn { padding: 6px 12px; }
+.filtro-grupo .btn[aria-pressed="true"] { background: var(--tema-marca, var(--m-ink)); color: var(--tema-sobre-marca, var(--m-white)); border-color: var(--tema-marca, var(--m-ink)); }

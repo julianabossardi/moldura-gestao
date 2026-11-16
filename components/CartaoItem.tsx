@@ -11,6 +11,7 @@ type Props = {
   euId: string;
   destaque?: boolean; // tarefas da sessão: título um pouco maior
   mostrarProjeto?: boolean;
+  semEntrega?: boolean; // dentro da gaveta da entrega, o nome dela já está no topo
   topo?: React.ReactNode; // linha acima do título (ex.: "por que agora")
   rodape?: React.ReactNode; // ações extras (começar, feita)
   onDragStart?: () => void;
@@ -19,7 +20,7 @@ type Props = {
 // o cartão usado em todo lugar, compacto: bonequinho à esquerda, título, e numa linha só
 // as marcas (importante, atrasada, em andamento), o projeto e as reações.
 // clicar abre os detalhes na gaveta lateral
-export function CartaoItem({ item, euId, destaque, mostrarProjeto, topo, rodape, onDragStart }: Props) {
+export function CartaoItem({ item, euId, destaque, mostrarProjeto, semEntrega, topo, rodape, onDragStart }: Props) {
   const { abrir } = useDetalhe();
   const tarefa = item.tipo === "tarefa";
   const pessoa = tarefa ? item.responsavel : item.autor;
@@ -45,6 +46,7 @@ export function CartaoItem({ item, euId, destaque, mostrarProjeto, topo, rodape,
             {atrasada(item) && <span title="atrasada" className="marca atrasada"><Icone nome="atrasada" tam={16} /> atrasada</span>}
             {item.status === "fazendo" && <span className="selo">em andamento</span>}
             {item.parte_de && <span className="m-mono" title="parte de outra tarefa">parte de: {item.parte_de}</span>}
+            {item.entrega && !semEntrega && <span className="m-mono" title="entrega">entrega: {item.entrega}</span>}
             {item.recorrente && <span className="m-mono" title="tarefa que se repete">repete</span>}
             {item.espera && <span className="m-mono" title="espera outra tarefa">espera: {item.espera}</span>}
             {aindaNaoComeca(item) && <span className="m-mono">começa em {new Date(item.comeca_em + "T12:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}</span>}

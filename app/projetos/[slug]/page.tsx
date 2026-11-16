@@ -8,10 +8,11 @@ import { Novidades } from "@/components/Novidades";
 import { diasAte, haQuanto, hojeISO, semanasDesde } from "@/lib/datas";
 import { naSprint, sprintAtual } from "@/lib/sprint";
 import { SprintAtual } from "@/components/projeto/SprintAtual";
+import { CartaoEntrega } from "@/components/projeto/CartaoEntrega";
+import { TarefasDaSprint } from "@/components/projeto/TarefasDaSprint";
 import { sinaisDoCodigo, type Integracoes } from "@/lib/sinais";
 import { NavegacaoProjetos } from "@/components/NavegacaoProjetos";
 import { Captura } from "@/components/Captura";
-import { CartaoItem } from "@/components/CartaoItem";
 import { ProvedorDetalhe } from "@/components/ProvedorDetalhe";
 import { LinhaClicavel } from "@/components/LinhaClicavel";
 import { LinhaDoTempo } from "@/components/projeto/LinhaDoTempo";
@@ -73,10 +74,18 @@ export default async function Projeto({ params, searchParams }: Props) {
     responsavel: (socias ?? []).find((p) => p.id === r.responsavel_id)?.nome ?? null,
   }));
   // sprint quinzenal: em andamento + abertas com prazo até o fim dela, as atrasadas primeiro
-  const sprint = sprintAtual(projeto.sprint_inicio ?? projeto.criado_em, hojeISO());
+  const sprint = sprintAtual(projeto.sprint_inicio ?? projeto.criado_em, hojeISO(), projeto.sprint_dias ?? undefined);
   // inclui recortes em andamento (fazendo traz também as subtarefas)
   const candidatas = [...fazendo, ...tarefas.filter((t) => !fazendo.some((f) => f.id === t.id))];
   const daSprint = candidatas.filter((t) => naSprint(t, sprint)).sort((a, b) => (a.status === "fazendo" ? -1 : 1) - (b.status === "fazendo" ? -1 : 1) || (a.prazo ?? "9999").localeCompare(b.prazo ?? "9999"));
+  // entregas da sprint: as que têm 2 ou mais tarefas nela (com uma só, a própria tarefa já diz a que entrega pertence)
+  const { data: entregasBrutas } = await supabase.from("entregas").select("titulo, itens(id, titulo, status, tipo)").eq("projeto_id", projeto.id);
+  const entregasDaSprint = (entregasBrutas ?? []).flatMap((e) => {
+    const todas = (e.itens ?? []).filter((i) => i.tipo === "tarefa" && i.status !== "arquivada");
+    const naEstaSprint = daSprint.filter((t) => t.entrega === e.titulo);
+    if (naEstaSprint.length < 2) return [];
+    return [{ titulo: e.titulo, tarefas: naEstaSprint, feitas: todas.filter((i) => i.status === "concluida").length, total: todas.length }];
+  });
   const marcos = (projeto.marcos ?? []) as Marco[];
   const links = (projeto.links ?? []) as LinkProjeto[];
   const integracoes = (projeto.integracoes ?? {}) as Integracoes;
@@ -97,7 +106,10 @@ export default async function Projeto({ params, searchParams }: Props) {
 
         <div className="cabeca-projeto">
           <div className="saudacao">
-            <h1 className="m-h1">{projeto.nome}</h1>
+            {tema.logo
+              // eslint-disable-next-line @next/next/no-img-element
+              ? <h1 className="m-h1"><img className="logo-projeto" src={tema.logo} alt={projeto.nome} /></h1>
+              : <h1 className="m-h1">{projeto.nome}</h1>}
             {projeto.descricao && <p className="m-lead" style={{ margin: 0, color: "var(--m-ink-quiet)" }}>{projeto.descricao}</p>}
             {projeto.criado_em && (
               <span className="m-mono" style={{ color: "var(--m-ink-muted)" }}>
@@ -123,8 +135,14 @@ export default async function Projeto({ params, searchParams }: Props) {
         {!gestao ? (
           <>
             <SprintAtual projetoId={projeto.id} sprint={sprint} objetivos={(projeto.sprint_objetivos ?? {}) as Record<string, string>} editavel={!arquivado}>
+              {entregasDaSprint.length > 0 && (
+                <div className="entrega-grupo">
+                  <h3 className="entrega-titulo">entregas da sprint <span className="m-mono">{entregasDaSprint.length}</span></h3>
+                  <div className="entregas">{entregasDaSprint.map((e) => <CartaoEntrega key={e.titulo} {...e} euId={pessoa.id} />)}</div>
+                </div>
+              )}
               {daSprint.length ? (
-                <div className="grade-cartoes">{daSprint.map((t) => <CartaoItem key={t.id} item={t} euId={pessoa.id} />)}</div>
+                <TarefasDaSprint tarefas={daSprint} euId={pessoa.id} />
               ) : (
                 <p className="aviso">nada em andamento nem com prazo nesta sprint.</p>
               )}

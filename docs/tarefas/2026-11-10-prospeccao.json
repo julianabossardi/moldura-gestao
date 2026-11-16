@@ -1,0 +1,405 @@
+{
+ "_leia": "primeiros cadastros de prospecção (10 a 28/11/2026), do arquivo editais-tarefas-3-semanas.md. Todas no projeto moldura, prioridade media ou baixa. Títulos com o nome da pessoa porque o sistema pula título repetido no mesmo projeto. Definição de pronto na definicao_pronto; tempo e semana nas anotações.",
+ "tarefas": [
+  {
+   "projeto": "moldura",
+   "titulo": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "prazo": "2026-11-28",
+   "objetivo": "sair de 10 a 28 de novembro com o acervo das três preenchido, os cadastros gratuitos feitos e a primeira inscrição real enviada. Fora do escopo agora: BID e Banco Mundial, aceleração, eventos. O folga segue como prioridade até 12/12.",
+   "definicao_pronto": "1) acervo das três preenchido, com PDFs; 2) moldura cadastrada no UNGM (básico); 3) Juliana, Larissa e Viviane cadastradas no Roster da UNESCO, na OEI e no Quantum; 4) atestados pedidos aos quatro clientes (ideal: pelo menos dois recebidos); 5) uma inscrição real enviada; 6) situação do Sebrae/RJ conhecida.",
+   "corpo": "Ordem de prioridade: 1) cooperação internacional (UNESCO, OEI, PNUD como pessoa física); 2) UNGM e Quantum como empresa (cadastro básico gratuito); 3) atestados de capacidade técnica (destravam Sebrae, manifestações de interesse e compra pública); 4) Sebrae/RJ: só verificar o edital agora, o credenciamento depende dos atestados. Tarefas curtas de propósito, por causa do folga."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "listar a formação da Larissa para o acervo",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "graduação, pós e cursos longos listados com instituição e mês/ano de início e fim; PDF de cada diploma ou certificado salvo em acervo/larissa/, na ficha 5.1 da base de conhecimento",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "20 min · semana 1 (10 a 14 nov). Tudo vai para a pasta compartilhada acervo/larissa/, seguindo a ficha da seção 5.1 da base de conhecimento."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "responder as vedações da Larissa (5 perguntas)",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "cinco perguntas da seção 3.1 respondidas com sim ou não e registradas em acervo/larissa/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "5 min · semana 1 (10 a 14 nov). As perguntas: servidora pública ativa? docente em universidade pública? bolsa ativa? contrato por produto com organismo internacional? parente em cargo de chefia?"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "definir o e-mail da Larissa para os cadastros dos portais",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "e-mail informado à Juliana e registrado em acervo/larissa/; é para ele que os portais mandam o acesso",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "2 min · semana 1 (10 a 14 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "listar as experiências da Larissa para o acervo",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "uma linha por trabalho com organização, cargo, mês/ano de início e fim e 3 a 5 atividades começando por verbo (desenhei, coordenei, criei...), salva em acervo/larissa/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "40 min · semana 2 (17 a 21 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "descrever o papel da Larissa nos projetos da moldura",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "para Ecossistema de Impacto, Vetor, QTR, laboratório da UERJ e portfólio da pesquisadora: o que foi feito e estimativa de horas, salvo em acervo/larissa/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "20 min · semana 2 (17 a 21 nov). As horas alimentam os atestados."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "listar cursos, oficinas e mentorias da Larissa",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "título, instituição, carga horária e data de cada um, com os PDFs dos certificados, salvos em acervo/larissa/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "15 min · semana 2 (17 a 21 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "revisar o perfil da Larissa gerado pelo sistema",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "perfil lido por inteiro, erros corrigidos e aprovado pela Larissa (Juliana avisada)",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "20 min · semana 3 (24 a 28 nov). É a versão para o Roster da UNESCO e para a OEI.",
+   "espera": "gerar o perfil-base da Larissa para o Roster e a OEI"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "estar na chamada de cadastro da Larissa (Roster, OEI e Quantum)",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "e-mail de acesso confirmado e senha criada em cada portal quando ele pediu",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "15 min, em chamada com a Juliana · semana 3 (24 a 28 nov). É a mesma chamada da tarefa da Juliana de fazer os cadastros."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "indicar 2 referências da Larissa",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "definicao_pronto": "duas pessoas indicadas com nome, cargo, e-mail e telefone, registradas em acervo/larissa/; devem poder confirmar o trabalho",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "5 min · semana 3 (24 a 28 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "listar a formação da Viviane para o acervo",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "graduação, pós e cursos longos listados com instituição e mês/ano de início e fim; PDF de cada diploma ou certificado salvo em acervo/viviane/, na ficha 5.1 da base de conhecimento",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "20 min · semana 1 (10 a 14 nov). Tudo vai para a pasta compartilhada acervo/viviane/, seguindo a ficha da seção 5.1 da base de conhecimento."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "responder as vedações da Viviane (5 perguntas)",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "cinco perguntas da seção 3.1 respondidas com sim ou não e registradas em acervo/viviane/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "5 min · semana 1 (10 a 14 nov). As perguntas: servidora pública ativa? docente em universidade pública? bolsa ativa? contrato por produto com organismo internacional? parente em cargo de chefia?"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "definir o e-mail da Viviane para os cadastros dos portais",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "e-mail informado à Juliana e registrado em acervo/viviane/; é para ele que os portais mandam o acesso",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "2 min · semana 1 (10 a 14 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "listar as experiências da Viviane para o acervo",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "uma linha por trabalho com organização, cargo, mês/ano de início e fim e 3 a 5 atividades começando por verbo (desenhei, coordenei, criei...), salva em acervo/viviane/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "40 min · semana 2 (17 a 21 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "descrever o papel técnico da Viviane nos projetos da moldura",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "para Vetor, QTR e Ecossistema de Impacto: o que foi desenvolvido, tecnologias usadas, integrações de dados (ex.: dados do Enem, dados do TSE) e horas estimadas, salvo em acervo/viviane/moldura ou acervo/viviane/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "30 min · semana 2 (17 a 21 nov). É a evidência mais forte da moldura para editais de sistemas. As horas alimentam os atestados."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "listar cursos e certificações técnicas da Viviane",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "nome, instituição, carga horária e data de cada curso ou certificação, com os PDFs, salvos em acervo/viviane/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "15 min · semana 2 (17 a 21 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "revisar o perfil da Viviane gerado pelo sistema",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "perfil lido por inteiro, erros corrigidos e aprovado pela Viviane (Juliana avisada)",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "20 min · semana 3 (24 a 28 nov). É a versão para o Roster da UNESCO e para a OEI.",
+   "espera": "gerar o perfil-base da Viviane para o Roster e a OEI"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "estar na chamada de cadastro da Viviane (Roster, OEI e Quantum)",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "e-mail de acesso confirmado e senha criada em cada portal quando ele pediu",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "15 min, em chamada com a Juliana · semana 3 (24 a 28 nov). É a mesma chamada da tarefa da Juliana de fazer os cadastros."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "indicar 2 referências da Viviane",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "duas pessoas indicadas com nome, cargo, e-mail e telefone, registradas em acervo/viviane/; devem poder confirmar o trabalho",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "5 min · semana 3 (24 a 28 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "carregar a base de conhecimento no sistema de editais e criar as pastas do acervo",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "base carregada no sistema e pastas acervo/juliana, acervo/larissa, acervo/viviane e acervo/moldura criadas e acessíveis às três",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "semana 1 (10 a 14 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "mandar para a Larissa e a Viviane as tarefas delas e a ficha 5.1",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "as duas receberam as tarefas da sua seção e a ficha 5.1 (pode ser a parte de cada uma deste plano) e sabem onde salvar: acervo/larissa e acervo/viviane",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "semana 1 (10 a 14 nov).",
+   "espera": "carregar a base de conhecimento no sistema de editais e criar as pastas do acervo"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "preencher a ficha da Juliana no acervo (5.1)",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "ficha 5.1 completa em acervo/juliana/, incluindo Catálise Social, Impact Hub (mentorias e oficinas com carga horária), PMP e Google PM, com os PDFs",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "semana 1 (10 a 14 nov).",
+   "espera": "carregar a base de conhecimento no sistema de editais e criar as pastas do acervo"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "juntar os documentos da moldura no acervo",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "em acervo/moldura/: cartão CNPJ, contrato social e certidões (federal, estadual, municipal, FGTS, trabalhista), cada uma com a data de validade anotada",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "semana 1 (10 a 14 nov).",
+   "espera": "carregar a base de conhecimento no sistema de editais e criar as pastas do acervo"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "fazer o cadastro básico da moldura no UNGM",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "cadastro básico (gratuito, sem documentos) concluído; e-mail usado e códigos de serviço escolhidos registrados em acervo/moldura/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "semana 1 (10 a 14 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "verificar se o Sebrae/RJ tem edital de credenciamento aberto",
+   "responsavel": "Juliana",
+   "prioridade": "baixa",
+   "definicao_pronto": "resposta registrada: se aberto, anotadas as áreas, subáreas, horas mínimas e número de atestados exigidos; se fechado, anotado quando abre (se houver previsão)",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-14",
+   "corpo": "semana 1 (10 a 14 nov). Só verificar: o credenciamento depende dos atestados."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "levantar as horas de cada projeto por cliente (base dos atestados)",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "tabela com as horas por projeto e por cliente (Ecossistema de Impacto, Vetor, QTR, laboratório da UERJ), conferida com a Larissa e a Viviane, salva em acervo/moldura/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "semana 2 (17 a 21 nov). Depende das tarefas de papel nos projetos da Larissa e da Viviane (horas estimadas)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "pedir o atestado de capacidade técnica aos quatro clientes",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "pedido enviado a Ecossistema de Impacto, ao dono do Vetor, ao QTR e ao laboratório da UERJ, usando o modelo do anexo A já pré-preenchido com objeto, período e horas; quem respondeu e quem falta anotados (ideal: pelo menos dois recebidos até 28/11)",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "semana 2 (17 a 21 nov). Os atestados destravam o Sebrae, as manifestações de interesse e a compra pública.",
+   "espera": "levantar as horas de cada projeto por cliente (base dos atestados)"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "criar o cadastro da Juliana no Roster da UNESCO",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "cadastro criado e anexos enviados; campos que o currículo eletrônico pede registrados na base de conhecimento (seção 4.1, que era pendência)",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "semana 2 (17 a 21 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "criar o cadastro da Juliana na plataforma de currículos da OEI",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "cadastro criado e comprovantes anexados",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "semana 2 (17 a 21 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "criar a conta de fornecedora da moldura no Quantum do PNUD",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "conta criada e e-mail usado registrado em acervo/moldura/",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "semana 2 (17 a 21 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "montar os alertas de editais com as palavras-chave da seção 8.2",
+   "responsavel": "Juliana",
+   "prioridade": "baixa",
+   "definicao_pronto": "alertas ativos com todas as palavras-chave da seção 8.2 e os e-mails de destino anotados",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "semana 2 (17 a 21 nov). Relaciona-se com a recorrência de buscar editais abertos."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "começar os dois cursos da Escola Virtual exigidos pela Enap (opcional)",
+   "responsavel": "Juliana",
+   "prioridade": "baixa",
+   "definicao_pronto": "os dois cursos (50 h no total) iniciados, com data prevista de conclusão anotada; concluídos é o ideal, mas não é exigido neste ciclo",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-21",
+   "corpo": "semana 2 (17 a 21 nov). Opcional: deixar pronta para a próxima chamada da Enap."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "gerar o perfil-base da Larissa para o Roster e a OEI",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "perfil gerado no sistema a partir do acervo da Larissa e enviado a ela para revisar",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-26",
+   "corpo": "semana 3 (24 a 28 nov). Depende de formação, experiências, papel nos projetos e cursos preenchidos."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "gerar o perfil-base da Viviane para o Roster e a OEI",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "perfil gerado no sistema a partir do acervo da Viviane e enviado a ela para revisar",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-26",
+   "corpo": "semana 3 (24 a 28 nov). Depende de formação, experiências, papel nos projetos e cursos preenchidos."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "fazer os cadastros da Larissa no Roster, na OEI e no Quantum",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "cadastros concluídos nos três portais, com o acesso no e-mail dela, feitos em chamada com a Larissa",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "semana 3 (24 a 28 nov).",
+   "espera": "revisar o perfil da Larissa gerado pelo sistema"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "fazer os cadastros da Viviane no Roster, na OEI e no Quantum",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "cadastros concluídos nos três portais, com o acesso no e-mail dela, feitos em chamada com a Viviane",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "semana 3 (24 a 28 nov).",
+   "espera": "revisar o perfil da Viviane gerado pelo sistema"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "escolher um edital aberto, rodar no sistema e enviar a inscrição",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "um edital aberto (UNESCO, OEI ou PNUD) com melhor encaixe para uma das três escolhido; rodado no sistema; inscrição enviada e comprovante salvo no acervo",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "semana 3 (24 a 28 nov)."
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "registrar o que o sistema acertou e errou na primeira inscrição",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "definicao_pronto": "lista do que o sistema acertou e do que errou registrada na base de conhecimento",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "semana 3 (24 a 28 nov).",
+   "espera": "escolher um edital aberto, rodar no sistema e enviar a inscrição"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "montar a matriz subárea × horas do Sebrae/RJ e decidir se credencia já ou em 2027",
+   "responsavel": "Juliana",
+   "prioridade": "baixa",
+   "definicao_pronto": "se o edital está aberto e os atestados chegaram: matriz subárea × horas (seção 4.5) montada e decisão registrada (credenciar já ou em 2027); se não, anotado o motivo e a data para retomar",
+   "pai": "primeiros cadastros de prospecção: acervo, cadastros e primeira inscrição",
+   "prazo": "2026-11-28",
+   "corpo": "semana 3 (24 a 28 nov). Condicional: depende do edital aberto e dos atestados recebidos.",
+   "espera": "pedir o atestado de capacidade técnica aos quatro clientes"
+  }
+ ]
+}

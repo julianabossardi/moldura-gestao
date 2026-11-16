@@ -6,6 +6,8 @@
  *
  * pula o que já existe (mesmo título no mesmo projeto, em qualquer status), como o "aprovar" faz com as já feitas.
  * a filha nasce com pai_id; "espera" aponta a tarefa que precisa ficar pronta antes. grava com origem "manual" e embedding.
+ * "titulo_original": a tarefa que já existe com esse título passa a se chamar "titulo" (só junto de "reaproveita").
+ * "status" numa tarefa que já existe (com "reaproveita") também muda o status; sem ele o status fica como está.
  * "reaproveita": true numa tarefa que já existe atualiza só os campos que o JSON traz (dono, definição de pronto, espera...),
  * mostrando antes e depois. sem essa marca, o que já existe é sempre pulado e nunca alterado.
  * contra um banco que não é o local, só grava com --confirmo-banco-remoto.
@@ -20,15 +22,26 @@ import { hojeISO } from "../lib/datas";
 
 type TarefaJson = {
   projeto: string; titulo: string; responsavel?: string | null; prioridade: string; definicao_pronto?: string | null; objetivo?: string | null;
-  prazo?: string; comeca_em?: string; pai?: string; espera?: string; corpo?: string; reaproveita?: boolean;
+  prazo?: string | null; comeca_em?: string; pai?: string; espera?: string; corpo?: string; reaproveita?: boolean;
+  // vindos de uma reunião: origem "reuniao" (usa a "reuniao" do arquivo), trecho literal da fala e quem disse o dono
+  origem?: "reuniao"; trecho?: string; dono_origem?: "fala" | "papel"; status?: "aberta" | "fazendo" | "concluida" | "arquivada";
+  // título que a tarefa tem hoje no banco, quando o JSON a renomeia (a busca tenta o novo e, se não achar, este)
+  titulo_original?: string;
+  // a entrega (frente) a que a tarefa pertence: criada no projeto se ainda não existe; "Fulana · nome" dá a dona da entrega
+  entrega?: string; etapa?: string;
+  // só atualiza se a tarefa já existe (em qualquer projeto); se não existe, não cria
+  so_se_existe?: boolean;
+  // acrescenta ao fim das anotações que já existem (não sobrescreve); não repete se o texto já está lá
+  corpo_acrescenta?: string;
 };
 type RecorrenciaJson = {
   projeto: string; titulo: string; responsavel?: string | null; prioridade: string; frequencia: Recorrencia["frequencia"]; quantidade: number;
   variacoes?: string[]; prazo_no_periodo: string; depende_de?: string; definicao_pronto?: string | null; objetivo?: string | null; inicio?: string;
 };
 type MarcoJson = { projeto: string; titulo: string; data: string; substitui?: string; desdobramentos?: string[] };
-type IdeiaJson = { projeto: string; projeto_se_nao_houver?: string; titulo: string; autor: string };
-type Arquivo = { recorrencias?: RecorrenciaJson[]; tarefas?: TarefaJson[]; marcos?: MarcoJson[]; ideias?: IdeiaJson[] };
+type IdeiaJson = { projeto: string; projeto_se_nao_houver?: string; titulo: string; autor: string; tipo?: "ideia" | "decisao"; trecho?: string };
+type SprintsJson = { projeto: string; inicio: string; dias: number; objetivos: Record<string, string> };
+type Arquivo = { sprints?: SprintsJson; reuniao?: string; recorrencias?: RecorrenciaJson[]; tarefas?: TarefaJson[]; marcos?: MarcoJson[]; ideias?: IdeiaJson[] };
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 const arg = (nome: string) => { const i = process.argv.indexOf(`--${nome}`); return i >= 0 ? process.argv[i + 1] : undefined; };
@@ -40,7 +53,7 @@ async function main() {
   const gravar = tem("gravar");
   if (gravar && tem("simular")) throw new Error("escolha --simular ou --gravar, não os dois");
   const bruto = JSON.parse(readFileSync(arquivo, "utf8")) as Arquivo;
-  const dados = { recorrencias: bruto.recorrencias ?? [], tarefas: bruto.tarefas ?? [], marcos: bruto.marcos ?? [], ideias: bruto.ideias ?? [] };
+  const dados = { sprints: bruto.sprints, reuniao: bruto.reuniao, recorrencias: bruto.recorrencias ?? [], tarefas: bruto.tarefas ?? [], marcos: bruto.marcos ?? [], ideias: bruto.ideias ?? [] };
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   const local = /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])[:/]/.test(url);
@@ -48,12 +61,18 @@ async function main() {
   if (gravar && !local && !tem("confirmo-banco-remoto")) throw new Error("banco remoto: confirme com --confirmo-banco-remoto");
 
   const admin = supabaseAdmin();
-  const [{ data: projetos }, { data: pessoas }, { data: itens }, { data: recs }] = await Promise.all([
+  const [{ data: projetos }, { data: pessoas }, { data: itens }, { data: recs }, { data: reunioes }, { data: entregas, error: erroEntregas }] = await Promise.all([
     admin.from("projetos").select("id, slug, nome, marcos"),
     admin.from("pessoas").select("id, nome").eq("papel", "socia"),
-    admin.from("itens").select("id, titulo, tipo, projeto_id, status, responsavel_id, prioridade, objetivo, definicao_pronto, corpo, prazo, comeca_em, pai_id, espera_item_id"),
+    admin.from("itens").select("id, titulo, tipo, projeto_id, status, responsavel_id, prioridade, objetivo, definicao_pronto, corpo, prazo, comeca_em, pai_id, espera_item_id, entrega_id"),
     admin.from("recorrencias").select("id, titulo, projeto_id"),
+    admin.from("reunioes").select("id, data, status"),
+    admin.from("entregas").select("id, projeto_id, titulo"),
   ]);
+  if (dados.tarefas.some((t) => t.entrega) && erroEntregas) throw new Error(`entregas: ${erroEntregas.message} (a migration 20261117000000_entregas.sql já foi aplicada?)`);
+  // reunião de origem dos itens: reaproveita a do mesmo dia; se não houver, é criada na gravação (já aprovada, sem áudio)
+  let reuniaoId: string | null = dados.reuniao ? reunioes?.find((r) => r.data === dados.reuniao)?.id ?? null : null;
+  if (dados.reuniao) console.log(`reunião de ${dataBr(dados.reuniao)}: ${reuniaoId ? "já existe, reaproveito" : "não existe, ENTRA (criada ao gravar)"}`);
   const projeto = (slug: string) => projetos?.find((p) => p.slug === slug);
   const pessoa = (nome?: string | null) => (nome ? pessoas?.find((p) => norm(p.nome).startsWith(norm(nome))) : undefined);
   const juliana = pessoa("Juliana");
@@ -83,13 +102,22 @@ async function main() {
   type Plano = { j: TarefaJson; pid: string; dono: string | null; acao: "entra" | "pula" | "reaproveita"; existente?: Existente; mudancas: { campo: string; antes: string; depois: string; dados: Record<string, unknown> }[]; nota?: string };
   const plano: Plano[] = [];
   const curto = (t: string | null | undefined) => (t ? (t.length > 70 ? t.slice(0, 67) + "..." : t) : "·");
+  // renomeadas: o título novo já aponta para a tarefa que existe, para pai e espera acharem uma ou outra
+  for (const j of dados.tarefas) {
+    const p = projeto(j.projeto);
+    if (!p) continue;
+    chavesNoArquivo.add(chave(p.id, j.titulo));
+    const velha = j.titulo_original && !existeTarefa(j.titulo, p.id) ? existeTarefa(j.titulo_original, p.id) : undefined;
+    if (velha) ids.set(chave(p.id, j.titulo), velha.id);
+  }
   for (const j of dados.tarefas) {
     const p = projeto(j.projeto);
     if (!p) { erros.push(`projeto "${j.projeto}" não existe (tarefa "${j.titulo}")`); continue; }
     const dono = j.responsavel ? pessoa(j.responsavel) : undefined;
     if (j.responsavel && !dono) erros.push(`responsável "${j.responsavel}" não existe (tarefa "${j.titulo}")`);
-    const existente = existeTarefa(j.titulo, p.id);
-    const item: Plano = { j, pid: p.id, dono: dono?.id ?? null, acao: existente ? "pula" : "entra", existente, mudancas: [] };
+    const existente = j.so_se_existe ? itens?.find((i) => i.tipo === "tarefa" && norm(i.titulo) === norm(j.titulo)) : existeTarefa(j.titulo, p.id) ?? (j.titulo_original ? existeTarefa(j.titulo_original, p.id) : undefined);
+    const item: Plano = { j, pid: existente?.projeto_id ?? p.id, dono: dono?.id ?? null, acao: existente || j.so_se_existe ? "pula" : "entra", existente, mudancas: [] };
+    if (j.so_se_existe && !existente) item.nota = "não existe no banco: não crio, só atualizo o que existe";
     if (existente && j.reaproveita) {
       if (["concluida", "arquivada"].includes(existente.status)) item.nota = `já existe e está ${existente.status}: não mexo`;
       else {
@@ -97,13 +125,17 @@ async function main() {
         const m = item.mudancas;
         const tit = (ref?: string) => (ref ? idDe(p.id, ref) ?? `novo:${ref}` : undefined);
         if (j.responsavel !== undefined && (dono?.id ?? null) !== existente.responsavel_id) m.push({ campo: "responsável", antes: pessoas?.find((x) => x.id === existente.responsavel_id)?.nome ?? "sem dono", depois: dono?.nome ?? "sem dono", dados: { responsavel_id: dono?.id ?? null } });
+        if (existente.titulo !== j.titulo && norm(existente.titulo) !== norm(j.titulo)) m.push({ campo: "título", antes: curto(existente.titulo), depois: curto(j.titulo), dados: { titulo: j.titulo } });
+        if (j.status && j.status !== existente.status) m.push({ campo: "status", antes: existente.status, depois: j.status, dados: { status: j.status } });
         if (j.prioridade && j.prioridade !== existente.prioridade) m.push({ campo: "prioridade", antes: existente.prioridade ?? "·", depois: j.prioridade, dados: { prioridade: j.prioridade } });
         if (j.objetivo !== undefined && (j.objetivo ?? null) !== existente.objetivo) m.push({ campo: "objetivo", antes: curto(existente.objetivo), depois: curto(j.objetivo), dados: { objetivo: j.objetivo ?? null } });
         if (j.definicao_pronto !== undefined && (j.definicao_pronto ?? null) !== existente.definicao_pronto) m.push({ campo: "definição de pronto", antes: curto(existente.definicao_pronto), depois: curto(j.definicao_pronto), dados: { definicao_pronto: j.definicao_pronto ?? null } });
         if (j.corpo !== undefined && j.corpo !== existente.corpo) m.push({ campo: "anotações", antes: curto(existente.corpo), depois: curto(j.corpo), dados: { corpo: j.corpo } });
+        if (j.corpo_acrescenta && !(existente.corpo ?? "").includes(j.corpo_acrescenta)) m.push({ campo: "anotações (acrescenta)", antes: curto(existente.corpo), depois: curto(`${existente.corpo ? existente.corpo + " + " : ""}${j.corpo_acrescenta}`), dados: { corpo: existente.corpo ? `${existente.corpo}\n\n${j.corpo_acrescenta}` : j.corpo_acrescenta } });
         if (j.prazo !== undefined && j.prazo !== existente.prazo) m.push({ campo: "prazo", antes: dataBr(existente.prazo), depois: dataBr(j.prazo), dados: { prazo: j.prazo } });
         if (j.comeca_em !== undefined && j.comeca_em !== existente.comeca_em) m.push({ campo: "começa em", antes: dataBr(existente.comeca_em), depois: dataBr(j.comeca_em), dados: { comeca_em: j.comeca_em } });
         if (j.pai !== undefined && tit(j.pai) !== existente.pai_id) m.push({ campo: "filha de", antes: tituloDe(existente.pai_id), depois: j.pai, dados: { __pai: j.pai } });
+        if (j.entrega !== undefined && !(entregas ?? []).some((e) => e.id === existente.entrega_id && e.projeto_id === p.id && norm(e.titulo) === norm(j.entrega!))) m.push({ campo: "entrega", antes: entregas?.find((e) => e.id === existente.entrega_id)?.titulo ?? "nenhuma", depois: j.entrega, dados: { __entrega: j.entrega } });
         if (j.espera !== undefined && tit(j.espera) !== existente.espera_item_id) m.push({ campo: "espera", antes: tituloDe(existente.espera_item_id), depois: j.espera, dados: { __espera: j.espera } });
         item.acao = m.length ? "reaproveita" : "pula";
         if (!m.length) item.nota = "já existe e já está assim";
@@ -163,12 +195,17 @@ async function main() {
   for (const d of dados.ideias) {
     const p = projeto(d.projeto) ?? projeto(d.projeto_se_nao_houver ?? "");
     if (!p) { erros.push(`nenhum projeto para a ideia "${d.titulo}"`); continue; }
-    const ja = itens?.some((i) => i.tipo === "ideia" && i.projeto_id === p.id && norm(i.titulo) === norm(d.titulo));
-    console.log(`${ja ? "pula " : "ENTRA"}  ${p.slug}${p.slug !== d.projeto ? ` (não há "${d.projeto}")` : ""}: ${d.titulo}`);
+    const ja = itens?.some((i) => i.tipo === (d.tipo ?? "ideia") && i.projeto_id === p.id && norm(i.titulo) === norm(d.titulo));
+    console.log(`${ja ? "pula " : "ENTRA"}  ${d.tipo ?? "ideia"} ${p.slug}${p.slug !== d.projeto ? ` (não há "${d.projeto}")` : ""}: ${d.titulo}`);
   }
 
   const entram = plano.filter((x) => x.acao === "entra").length;
   const reaprov = plano.filter((x) => x.acao === "reaproveita").length;
+  if (dados.sprints) {
+    const p = projeto(dados.sprints.projeto);
+    if (!p) erros.push(`projeto "${dados.sprints.projeto}" não existe (sprints)`);
+    else console.log(`\n== sprints ==\n${p.slug}: começa em ${dataBr(dados.sprints.inicio)}, ${dados.sprints.dias} dias cada, ${Object.keys(dados.sprints.objetivos).length} objetivos`);
+  }
   console.log(`\nresumo: ${entram} tarefas entram, ${reaprov} reaproveitadas, ${plano.length - entram - reaprov} puladas; ${modelos.filter((m) => !m.ja).length} recorrências entram`);
   if (erros.length) {
     console.error("\nproblemas (nada foi gravado):\n- " + erros.join("\n- "));
@@ -193,26 +230,45 @@ async function main() {
   }
   if (faltam.length) throw new Error(`referência circular entre tarefas: ${faltam.map((x) => x.j.titulo).join("; ")}`);
 
+  if (dados.reuniao && !reuniaoId) {
+    const { data, error } = await admin.from("reunioes").insert({ data: dados.reuniao, status: "aprovada" }).select("id").single();
+    if (error) throw new Error(`reunião: ${error.message}`);
+    reuniaoId = data.id;
+  }
+  // entregas que ainda não existem entram antes das tarefas
+  const idEntrega = new Map<string, string>((entregas ?? []).map((e) => [chave(e.projeto_id, e.titulo), e.id]));
+  for (const x of ordem) {
+    const nome = x.j.entrega;
+    if (!nome || idEntrega.has(chave(x.pid, nome))) continue;
+    const dona = pessoas?.find((q) => norm(q.nome) === norm(nome.split(" · ")[0]));
+    const { data, error } = await admin.from("entregas").insert({ projeto_id: x.pid, titulo: nome, responsavel_id: dona?.id ?? null, etapa: x.j.etapa ?? null }).select("id").single();
+    if (error) throw new Error(`entrega "${nome}": ${error.message}`);
+    idEntrega.set(chave(x.pid, nome), data.id);
+  }
   for (const x of ordem) {
     const { j } = x;
     const pai = j.pai ? idDe(x.pid, j.pai) : null;
     const espera = j.espera ? idDe(x.pid, j.espera) : null;
     if (x.acao === "reaproveita") {
       const dados: Record<string, unknown> = {};
-      for (const m of x.mudancas) for (const [k, v] of Object.entries(m.dados)) dados[k === "__pai" ? "pai_id" : k === "__espera" ? "espera_item_id" : k] = k === "__pai" ? pai : k === "__espera" ? espera : v;
+      for (const m of x.mudancas) for (const [k, v] of Object.entries(m.dados)) dados[k === "__pai" ? "pai_id" : k === "__espera" ? "espera_item_id" : k === "__entrega" ? "entrega_id" : k] = k === "__pai" ? pai : k === "__espera" ? espera : k === "__entrega" ? idEntrega.get(chave(x.pid, v as string)) ?? null : v;
       const { error } = await admin.from("itens").update(dados).eq("id", x.existente!.id);
       if (error) throw new Error(`"${j.titulo}": ${error.message}`);
       continue;
     }
     const emb = await gerarEmbedding(textoParaEmbedding({ titulo: j.titulo, corpo: j.definicao_pronto }));
     const { data, error } = await admin.from("itens").insert({
-      tipo: "tarefa", origem: "manual", autor_id: juliana.id, projeto_id: x.pid, titulo: j.titulo, objetivo: j.objetivo ?? null, corpo: j.corpo ?? null,
+      tipo: "tarefa", origem: j.origem ?? "manual", reuniao_id: j.origem === "reuniao" ? reuniaoId : null, status: j.status ?? "aberta", autor_id: juliana.id, projeto_id: x.pid, titulo: j.titulo, objetivo: j.objetivo ?? null, corpo: j.corpo ?? null,
       definicao_pronto: j.definicao_pronto ?? null, responsavel_id: x.dono, prioridade: j.prioridade, prazo: j.prazo ?? null, comeca_em: j.comeca_em ?? null,
-      pai_id: pai, espera_item_id: espera,
+      pai_id: pai, espera_item_id: espera, entrega_id: j.entrega ? idEntrega.get(chave(x.pid, j.entrega)) ?? null : null,
       ...(emb && { embedding: JSON.stringify(emb) }),
     }).select("id").single();
     if (error) throw new Error(`"${j.titulo}": ${error.message}`);
     ids.set(chave(x.pid, j.titulo), data.id);
+    if (j.trecho || (j.dono_origem && x.dono)) {
+      const { error: eo } = await admin.from("itens_origem").insert({ item_id: data.id, reuniao_id: reuniaoId, trecho: j.trecho ?? null, dono_origem: x.dono ? j.dono_origem ?? null : null });
+      if (eo) throw new Error(`origem de "${j.titulo}": ${eo.message}`);
+    }
   }
 
   const idRec = new Map<string, string>((recs ?? []).map((r) => [chave(r.projeto_id, r.titulo), r.id]));
@@ -235,17 +291,28 @@ async function main() {
     const { error } = await admin.from("projetos").update({ marcos: novos, ...camposDoProximo(novos) }).eq("id", p.id);
     if (error) throw new Error(`marco "${m.titulo}": ${error.message}`);
   }
+  if (dados.sprints) {
+    const p = projeto(dados.sprints.projeto)!;
+    const { data: atual } = await admin.from("projetos").select("sprint_objetivos").eq("id", p.id).single();
+    // o objetivo que já existe numa sprint só é trocado pelo do arquivo; as outras ficam como estão
+    const objetivos = { ...((atual?.sprint_objetivos ?? {}) as Record<string, string>), ...dados.sprints.objetivos };
+    const { error } = await admin.from("projetos").update({ sprint_inicio: dados.sprints.inicio, sprint_dias: dados.sprints.dias, sprint_objetivos: objetivos }).eq("id", p.id);
+    if (error) throw new Error(`sprints: ${error.message} (a migration 20261118000000_sprint_semanal.sql já foi aplicada?)`);
+  }
   for (const d of dados.ideias) {
     const p = (projeto(d.projeto) ?? projeto(d.projeto_se_nao_houver ?? ""))!;
-    if (itens?.some((i) => i.tipo === "ideia" && i.projeto_id === p.id && norm(i.titulo) === norm(d.titulo))) continue;
+    if (itens?.some((i) => i.tipo === (d.tipo ?? "ideia") && i.projeto_id === p.id && norm(i.titulo) === norm(d.titulo))) continue;
     const autor = pessoa(d.autor) ?? juliana;
-    const { error } = await admin.from("itens").insert({ tipo: "ideia", origem: "manual", autor_id: autor.id, projeto_id: p.id, titulo: d.titulo });
+    const { data, error } = await admin.from("itens").insert({ tipo: d.tipo ?? "ideia", origem: reuniaoId ? "reuniao" : "manual", reuniao_id: reuniaoId, autor_id: autor.id, projeto_id: p.id, titulo: d.titulo }).select("id").single();
     if (error) throw new Error(`ideia: ${error.message}`);
+    if (d.trecho) await admin.from("itens_origem").insert({ item_id: data.id, reuniao_id: reuniaoId, trecho: d.trecho });
   }
 
   // a primeira leva das recorrências sai do mesmo mecanismo do cron
-  const r = await rodarRecorrencias(bancoSupabase(admin), hoje);
-  console.log(`\ngravado. recorrências: ${r.criadas} tarefas criadas, ${r.expiradas} expiradas.`);
+  if (modelos.some((m) => !m.ja)) {
+    const r = await rodarRecorrencias(bancoSupabase(admin), hoje);
+    console.log(`\ngravado. recorrências: ${r.criadas} tarefas criadas, ${r.expiradas} expiradas.`);
+  } else console.log("\ngravado.");
 }
 
 main().catch((e) => { console.error(e.message ?? e); process.exit(1); });

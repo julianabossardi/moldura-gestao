@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { sprintAtual, naSprint } from "../lib/sprint";
 
 test("sprint 1, primeiro dia", () => {
-  assert.deepEqual(sprintAtual("2026-11-02", "2026-11-02"), { numero: 1, inicio: "2026-11-02", fim: "2026-11-15", dia: 1, restam: 13, comecou: true });
+  assert.deepEqual(sprintAtual("2026-11-02", "2026-11-02"), { numero: 1, inicio: "2026-11-02", fim: "2026-11-15", dia: 1, restam: 13, comecou: true, dias: 14 });
 });
 
 test("último dia da sprint 1 e primeiro da 2", () => {
@@ -41,4 +41,9 @@ test("naSprint: em andamento sempre; aberta só com prazo até o fim", () => {
   assert.equal(naSprint({ status: "aberta", prazo: "2026-11-16" }, s), false);
   assert.equal(naSprint({ status: "aberta", prazo: null }, s), false);
   assert.equal(naSprint({ status: "concluida", prazo: "2026-11-10" }, s), false);
+});
+
+test("sprint semanal: dura 7 dias e a seguinte começa na segunda", () => {
+  const s = sprintAtual("2026-11-16", "2026-11-23", 7);
+  assert.deepEqual([s.numero, s.inicio, s.fim, s.dia, s.restam, s.dias], [2, "2026-11-23", "2026-11-29", 1, 6, 7]);
 });

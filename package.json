@@ -12,6 +12,7 @@
     "embeddings:preencher": "tsx --env-file=.env.local scripts/preencher-embeddings.ts",
     "cliente:convidar": "tsx --env-file=.env.local scripts/convidar-cliente.ts",
     "tarefas:importar": "tsx --env-file=.env.local scripts/importar-tarefas.ts",
+    "idvisual:aplicar": "tsx --env-file=.env.local scripts/aplicar-idvisual.ts",
     "reuniao:cruzar": "tsx --env-file=.env.local scripts/cruzar-proposta.ts"
   },
   "dependencies": {

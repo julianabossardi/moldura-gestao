@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabaseNavegador } from "@/lib/supabase/client";
 
 // login só tipográfico: o foco é a hierarquia ("entrar" grande contra o texto pequeno),
@@ -18,6 +18,12 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [estado, setEstado] = useState<"parado" | "enviando" | "enviado" | "erro">("parado");
   const [motivo, setMotivo] = useState("");
+  // só com `npm run dev`: entrar direto como uma sócia, sem link por e-mail (a rota responde 404 fora do computador de quem desenvolve)
+  const [socias, setSocias] = useState<{ id: string; nome: string }[]>([]);
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development") return;
+    fetch("/auth/dev").then((r) => (r.ok ? r.json() : [])).then(setSocias).catch(() => {});
+  }, []);
 
   async function entrar(e: React.FormEvent) {
     e.preventDefault();
@@ -38,6 +44,11 @@ export default function Login() {
       <div className="login-corpo">
         <h1 className="login-titulo">entrar</h1>
         <p className="login-apoio">mandamos um link para o seu e-mail. sem senha.</p>
+        {socias.length > 0 && (
+          <div className="login-linha" aria-label="entrada direta, só no computador de quem desenvolve">
+            {socias.map((s) => <a key={s.id} className="btn acento" href={`/auth/dev?pessoa=${s.id}`}>entrar como {s.nome.split(" ")[0].toLowerCase()}</a>)}
+          </div>
+        )}
         {estado === "enviado" ? (
           <p className="login-apoio login-enviado" role="status">link a caminho. é só abrir o e-mail neste mesmo aparelho.</p>
         ) : (

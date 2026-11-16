@@ -1,0 +1,374 @@
+{
+ "_leia": "tarefas da reunião de 10/11/2026 (docs/tarefas-reuniao-2026-11-10.md). 'so_se_existe' só atualiza o que já existe e nunca cria. Itens com status concluida entram como feitos. Fora do arquivo de propósito: tarefas por página da Larissa (não mexer), navegação e ícones (gravação cortada), posts da semana (instâncias da recorrência), perguntas abertas.",
+ "reuniao": "2026-11-10",
+ "tarefas": [
+  {
+   "projeto": "moldura",
+   "titulo": "mandar mensagem à Júlia avisando do lançamento da moldura",
+   "prioridade": "media",
+   "definicao_pronto": "mensagem enviada",
+   "origem": "reuniao",
+   "trecho": "eu vou mandar uma mensagem pra ela essa semana",
+   "responsavel": "Juliana",
+   "dono_origem": "papel",
+   "prazo": "2026-11-13"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "marcar conversa com a Dani sobre projetos na GIZ",
+   "prioridade": "baixa",
+   "definicao_pronto": "conversa marcada",
+   "origem": "reuniao",
+   "trecho": "a gente ficou na verdade de marcar pra conversar",
+   "responsavel": "Juliana",
+   "dono_origem": "papel"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "receber os dados da GIZ e fazer o inventário de dados",
+   "prioridade": "media",
+   "definicao_pronto": "dados recebidos e catalogados (o que existe, formato, possibilidades de visualização)",
+   "origem": "reuniao",
+   "trecho": "ela vai me enviar o que os doutores já reuniram de dados",
+   "comeca_em": "2026-11-13"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "montar a proposta de visualização para o aditivo de 10 mil",
+   "prioridade": "media",
+   "definicao_pronto": "proposta pronta para a pessoa levar à GIZ (772 municípios, lentes de gênero e raça, por ano e por base)",
+   "origem": "reuniao",
+   "trecho": "fazer tipo a proposta em cima do inventário de dados",
+   "pai": "receber os dados da GIZ e fazer o inventário de dados"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "finalizar os cadastros individuais em consultorias (UNESCO, PNUD) e o da moldura como empresa",
+   "prioridade": "media",
+   "definicao_pronto": "cadastros enviados",
+   "origem": "reuniao",
+   "trecho": "tá na lista pra finalizar até o final dessa semana",
+   "responsavel": "Juliana",
+   "dono_origem": "fala",
+   "prazo": "2026-11-13"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "fazer o cadastro no Sebrae",
+   "prioridade": "baixa",
+   "definicao_pronto": "cadastro enviado",
+   "origem": "reuniao",
+   "trecho": "esse da Sebrae também pra depois",
+   "responsavel": "Juliana",
+   "dono_origem": "fala"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "ver como funciona o contrato por tempo determinado do Banco Mundial",
+   "prioridade": "baixa",
+   "definicao_pronto": "resumo do que pede, inclusive a indicação",
+   "origem": "reuniao",
+   "trecho": "depois dá uma olhada em como funciona do Banco Mundial",
+   "responsavel": "Juliana",
+   "dono_origem": "fala"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "subir o repositório de editais no GitHub da moldura (privado) e convidar Lari e Viviane",
+   "prioridade": "media",
+   "definicao_pronto": "repositório privado na conta da moldura, com as duas como membros",
+   "origem": "reuniao",
+   "trecho": "eu vou subir pelo da moldura",
+   "responsavel": "Juliana",
+   "dono_origem": "fala"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "gerar o perfil no sistema de editais e mandar para Lari e Viviane revisarem",
+   "prioridade": "media",
+   "definicao_pronto": "perfil enviado às duas",
+   "origem": "reuniao",
+   "trecho": "eu vou gerar um perfil do sistema aí eu vou mandar pra Lari revisar",
+   "responsavel": "Juliana",
+   "dono_origem": "fala",
+   "status": "fazendo"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "ensinar a Viviane o fluxo de posts da moldura",
+   "prioridade": "media",
+   "definicao_pronto": "Viviane sabe pedir um post usando as skills da moldura",
+   "origem": "reuniao",
+   "trecho": "me chama amanhã entre 9h10",
+   "responsavel": "Juliana",
+   "dono_origem": "fala",
+   "status": "fazendo"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "aplicar as migrations pendentes do novo design, ou mandar a lista para a Viviane",
+   "prioridade": "alta",
+   "definicao_pronto": "migrations aplicadas e catálogo, agenda e filtros carregando",
+   "origem": "reuniao",
+   "trecho": "tenho na lista todos que eu não fiz",
+   "responsavel": "Larissa",
+   "dono_origem": "fala"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "marcar e fazer a sessão de teste do folga (home e mais uma página)",
+   "prioridade": "alta",
+   "definicao_pronto": "sessão feita com as três e problemas listados",
+   "origem": "reuniao",
+   "trecho": "preciso ser uma sessão de teste",
+   "responsavel": "Juliana",
+   "dono_origem": "papel",
+   "corpo": "Juliana marca; as três testam. Horário em aberto: a gravação diz \"quinta às 8h30\" e depois \"quinta de noite\"; prazo fica vazio até a Juliana dizer qual vale."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "corrigir evento que aparece em dia errado (só aos domingos aparecendo hoje; datas 8, 22 e 29 lidas como 8 a 29)",
+   "prioridade": "alta",
+   "definicao_pronto": "os dois casos corrigidos e nenhum evento de hoje com data errada",
+   "origem": "reuniao",
+   "trecho": "era oito 22 e 29",
+   "responsavel": "Viviane",
+   "dono_origem": "papel"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "investigar os 47% de eventos recusados por risco médio e mostrar os critérios de forma visual",
+   "prioridade": "media",
+   "definicao_pronto": "causa encontrada e critérios (objetivos e subjetivos) visíveis",
+   "origem": "reuniao",
+   "trecho": "47 por cento recusados por risco médio",
+   "responsavel": "Viviane",
+   "dono_origem": "fala"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "criar o log do pipeline: motivo da recusa, descrição, data e link original",
+   "prioridade": "media",
+   "definicao_pronto": "cada execução grava os recusados com esses campos",
+   "origem": "reuniao",
+   "trecho": "criar uma rotina no Vercel de log",
+   "responsavel": "Viviane",
+   "dono_origem": "fala"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "levantar o que muda no banco para mais de uma cidade (duplicados entre cidades, coordenadas, OpenStreetMap ou API do Google)",
+   "prioridade": "media",
+   "definicao_pronto": "lista de mudanças e riscos escrita, com recomendação",
+   "origem": "reuniao",
+   "trecho": "eu posso reestruturar o banco",
+   "responsavel": "Viviane",
+   "dono_origem": "fala"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "confirmar a virada do hackathon do folga (18 para 19 ou 19 para 20 de novembro)",
+   "prioridade": "alta",
+   "definicao_pronto": "data confirmada com as três",
+   "origem": "reuniao",
+   "trecho": "mais perto a gente decide",
+   "responsavel": "Juliana",
+   "dono_origem": "papel"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "gravar um áudio da Larissa para o acervo",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "origem": "reuniao",
+   "definicao_pronto": "áudio gravado e enviado"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "gravar um áudio da Viviane para o acervo",
+   "responsavel": "Viviane",
+   "prioridade": "media",
+   "origem": "reuniao",
+   "definicao_pronto": "áudio gravado e enviado"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "montar a landing do folga",
+   "prioridade": "media",
+   "origem": "reuniao",
+   "status": "concluida",
+   "definicao_pronto": "landing montada",
+   "responsavel": "Viviane"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar as cores e a tipografia do folga",
+   "prioridade": "media",
+   "origem": "reuniao",
+   "status": "concluida",
+   "definicao_pronto": "paleta e escala de texto fechadas",
+   "responsavel": "Larissa"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar espaçamento, bordas e sombras",
+   "prioridade": "media",
+   "origem": "reuniao",
+   "status": "concluida",
+   "definicao_pronto": "valores definidos e aplicados nos componentes",
+   "responsavel": "Larissa"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar botões, campos e seleção",
+   "prioridade": "media",
+   "origem": "reuniao",
+   "status": "concluida",
+   "definicao_pronto": "variações prontas",
+   "responsavel": "Larissa"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "fazer o catálogo do folga voltar a carregar eventos",
+   "prioridade": "media",
+   "origem": "reuniao",
+   "status": "concluida",
+   "definicao_pronto": "catálogo carregando eventos"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "pegar o número DUNS e passar para a Viviane",
+   "prioridade": "",
+   "reaproveita": true,
+   "so_se_existe": true,
+   "comeca_em": "2026-11-12"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refazer o design da home do folga",
+   "prioridade": "",
+   "reaproveita": true,
+   "so_se_existe": true,
+   "objetivo": "a home mostra de 3 a 5 eventos, nunca um só, e nunca sugere um evento de hoje que possa estar errado"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refazer o design da agenda do folga",
+   "prioridade": "",
+   "reaproveita": true,
+   "so_se_existe": true,
+   "corpo_acrescenta": "tá quase pronta, tem que subir: subir antes da sessão de teste"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar o texto da landing",
+   "prioridade": "",
+   "reaproveita": true,
+   "so_se_existe": true,
+   "corpo_acrescenta": "landing: a Viviane já fez e ainda não teve feedback"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "montar o mecanismo de posts automáticos a partir dos filtros",
+   "prioridade": "",
+   "reaproveita": true,
+   "so_se_existe": true,
+   "corpo_acrescenta": "depende de a Lari liberar o visual. A Viviane pega na semana seguinte à reunião"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "fazer um post para o Instagram da moldura (carrossel de 4 lâminas)",
+   "prioridade": "",
+   "reaproveita": true,
+   "so_se_existe": true,
+   "definicao_pronto": "antes, três rodadas de teste de direção de arte; a que a Juliana aprovar vira referência salva. Depois: post construído com o plugin, revisado pela Larissa e publicado"
+  }
+ ],
+ "marcos": [
+  {
+   "projeto": "folga",
+   "titulo": "hackathon para fechar o folga (provisório: 18 a 20/11; virada a escolher; 20/11 é feriado)",
+   "data": "2026-11-18"
+  }
+ ],
+ "ideias": [
+  {
+   "projeto": "moldura",
+   "titulo": "mais posts sobre os projetos de data viz (Ethos, Vetor, escala de cor do mapa), guardando alguns para a divulgação do site na volta às aulas",
+   "autor": "Juliana",
+   "tipo": "ideia",
+   "trecho": "eu queria mais narrativa no Instagram sobre isso"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "estudar Salvador, São Paulo e Brasília como próximas cidades",
+   "autor": "Juliana",
+   "tipo": "ideia",
+   "trecho": "vamos começar a estudar Salvador"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "apostar na curadoria manual como diferencial difícil de copiar",
+   "autor": "Juliana",
+   "tipo": "ideia",
+   "trecho": "pegar as nossas coisinhas diferentes e enfatizar elas"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "entender como manter domínios, banco e custos, e transferir para o cliente",
+   "autor": "Juliana",
+   "tipo": "ideia",
+   "trecho": "tem que entender melhor como é que a galera faz pra manter isso"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "mostrar na home quanto mais há no catálogo",
+   "autor": "Juliana",
+   "tipo": "ideia",
+   "trecho": "o quanto mais que tem"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "medir a lentidão ao carregar eventos e imagens antes da divulgação e estimar o custo",
+   "autor": "Juliana",
+   "tipo": "ideia",
+   "trecho": "quanto mais o lado a gente tiver talvez mais isso vai ficar pesado"
+  },
+  {
+   "projeto": "app-gestao",
+   "titulo": "app de gestão: as tarefas ainda não aparecem em todos os lugares, e falta vincular a gravação da reunião",
+   "autor": "Juliana",
+   "tipo": "ideia",
+   "trecho": "ainda não fiz toda essa parte",
+   "projeto_se_nao_houver": "moldura"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "a home mostra de 3 a 5 eventos, nunca um só",
+   "autor": "Juliana",
+   "tipo": "decisao",
+   "trecho": "não vou botar mais do que cinco"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "o app mostra só o Rio por enquanto, com filtro",
+   "autor": "Juliana",
+   "tipo": "decisao",
+   "trecho": "só apareceu do Rio por enquanto"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "banco e pipelines ficam preparados para mais cidades",
+   "autor": "Juliana",
+   "tipo": "decisao",
+   "trecho": "deixar o app preparado e os pipelines montados pra mais"
+  },
+  {
+   "projeto": "moldura",
+   "titulo": "o repositório de editais fica privado e compartilhado com as sócias",
+   "autor": "Juliana",
+   "tipo": "decisao",
+   "trecho": "pode deixar privado o projeto"
+  }
+ ]
+}
