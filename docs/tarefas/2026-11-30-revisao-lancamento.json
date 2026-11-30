@@ -1,0 +1,636 @@
+{
+ "_leia": "revisão de 30/11 das tarefas do folga, pra fechar o app e subir nas lojas até 01/12. todas com reaproveita: as que existem ganham status, dono, prazo e anotação de 30/11; as que não existem entram. as concluídas no banco não são mexidas. rode primeiro com --simular.",
+ "tarefas": [
+  {
+   "projeto": "folga",
+   "titulo": "planejar as sprints do folga até a divulgação",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "comunicar a virada do hackathon do folga (19 para 20 de novembro, podendo adiantar)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "pegar o número DUNS e passar para a Viviane",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "solicitar a conta de desenvolvedor do Google Play (organização) com o DUNS",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar a navegação (menu, abas, voltar)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar filtros e etiquetas",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar o cartão de evento",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "fluxo agenda: salvar um evento e vê-lo na agenda (com estado vazio)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "fluxo sugestão: home → escolher um evento → salvar na agenda",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "fluxo busca: catálogo com filtros → evento → salvar na agenda",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "escolher como empacotar o app para o Google Play (TWA, Capacitor ou outro)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "gerar a casca mobile e instalar em celular real (fora da loja)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "montar a estratégia de créditos: regras, dados e resgate",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "definir o catálogo de brindes físicos e digitais",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "solicitar a conta de desenvolvedor da Apple (organização) com o DUNS",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "fechar a regra dos selos e atualizar a página do modelo de negócio",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "titulo_original": "decidir as regras de ganho de créditos, a partir da estratégia de créditos",
+   "responsavel": "Juliana",
+   "prazo": "2026-11-22",
+   "definicao_pronto": "regra final dos pontos e selos fechada (selo verde da faixa 1 e roxo da faixa 2 a cada 30; especial preto só no folga+ a cada 90; check-in 10 no free e 15 no folga+; 2 por dia no free e 3 no folga+; bônus que valem; brindes de cada faixa), página do modelo atualizada (carimbo vira selo) e decisão nova no DECISOES.md no lugar da 2026-11-20-0845-equipe",
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "aplicar a regra dos selos no banco (carteira, troca e limites)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "titulo_original": "construir o back de créditos",
+   "responsavel": "Viviane",
+   "prazo": "2026-11-26",
+   "espera": "fechar a regra dos selos e atualizar a página do modelo de negócio",
+   "definicao_pronto": "carteira de selos (verde, roxo e especial) calculada a partir do livro, troca por brinde, limites por dia de free e folga+ e check-in de 15 no folga+; meus brindes e a home funcionando sem ?exemplos",
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "trocar o folga+ de pacote único para assinatura (Mercado Pago no site)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "titulo_original": "liberar a chave do Mercado Pago para cobrar pelo app",
+   "corpo_acrescenta": "revisão de 30/11: a Ju configurou a assinatura no Mercado Pago.",
+   "responsavel": "Juliana",
+   "prazo": "2026-11-26",
+   "definicao_pronto": "assinatura mensal de R$ 27,90 que renova, com cobrança de teste feita no site e quem assina registrado no banco",
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "cobrança do Google no Android para o folga+",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-11-27",
+   "definicao_pronto": "assinatura criada no Play Console, plugin de cobrança na casca nova e compra de teste feita no Android, com quem assina registrado no banco",
+   "corpo": "pós-hackathon (21/11): no Google Play, assinatura digital comprada no app passa pela cobrança do Google (risco da 2026-11-19-1527-vivi-3). plugin novo = casca nova. Apple entra quando a conta sair.",
+   "reaproveita": true,
+   "status": "concluida",
+   "corpo_acrescenta": "revisão de 30/11: a Ju configurou a cobrança no Google Play."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "documentar o banco do folga na wiki (pontos, selos, livro, parceiros e prêmios)",
+   "responsavel": "Viviane",
+   "prioridade": "baixa",
+   "prazo": "2026-12-11",
+   "definicao_pronto": "páginas da wiki com as tabelas e funções de pontos, selos, livro, parceiros e prêmios, e as regras em linguagem simples",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: depois do lançamento do app."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "criar o app no Play Console (com a conta de organização aprovada)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "responsavel": "Juliana",
+   "prazo": "2026-11-24",
+   "status": "concluida",
+   "corpo_acrescenta": "revisão de 30/11: a Ju criou o app de homologação (folga hml)."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar o texto da ficha do app nas lojas",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "corpo_acrescenta": "revisão de 30/11: junto dos documentos, que agora são da Ju.",
+   "responsavel": "Juliana",
+   "prazo": "2026-12-01",
+   "espera": "montar os documentos pra subir nas lojas (ficha, segurança dos dados, classificação, política e conta de teste)",
+   "definicao_pronto": "textos da ficha das duas lojas revisados pela voz do folga",
+   "status": "aberta"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "enviar o app ao Google Play (Apple quando a conta sair)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "titulo_original": "enviar o app às lojas (Google e Apple)",
+   "corpo_acrescenta": "revisão de 30/11: falta o pacote final no app de produção. a conta da Apple já saiu: o pacote Apple ficou com a Ju.",
+   "responsavel": "Viviane",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "pacote assinado enviado ao Play Console e em análise; Apple fica pra quando a conta sair",
+   "espera": "subir pra main o que está na homologacao",
+   "status": "aberta"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refazer a tela de meus brindes (ainda no rascunho): as três portas, a barra na home e o como ganhar mais",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "titulo_original": "fluxo créditos (desenho): check-in, extrato, catálogo de brindes, escolha do ponto e QR",
+   "responsavel": "Larissa",
+   "prazo": "2026-11-26",
+   "definicao_pronto": "meus brindes com as três portas (depois do check-in, pelo menu e pela barrinha de progresso na home), o 'como ganhar mais' com atalhos pro catálogo filtrado e pro mapa, e o valor do programa na agenda (não na página do evento), em 360 e 390",
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "tela de assinar o folga+ dentro do app",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-11-25",
+   "definicao_pronto": "tela de assinar no app em 360 e 390, com os estados (assinando, deu certo, deu erro, já assina), pronta pra Vivi ligar à cobrança do Google",
+   "corpo": "pós-hackathon (21/11): a tela não existe; a página do folga+ (2026-11-20-0954-equipe-2) é a vitrine, falta o passo da compra dentro do app. uma das que mais precisa de mexida.",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "fazer o produto digital de download (o imprimível do catálogo de brindes)",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-11-26",
+   "definicao_pronto": "imprimível pronto em PDF e cadastrado como brinde da faixa 1, pra existir no app antes do envio ao Google",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "preparar e fazer a conversa com o pesquisador (segunda, 23/11)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "titulo_original": "convidar 2 pesquisadores de sociologia do lazer e montar o roteiro da conversa",
+   "responsavel": "Juliana",
+   "prazo": "2026-11-23",
+   "definicao_pronto": "roteiro de 1 página, conversa feita com as três e aprendizados anotados",
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "enviar os convites do evento",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "responsavel": "Juliana",
+   "prazo": "2026-11-27",
+   "status": "concluida",
+   "corpo_acrescenta": "revisão de 30/11: convite enviado."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "ligar pro parceiro amigo, demonstrar o app e cadastrar a loja dele",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "titulo_original": "cadastrar os pontos de retirada (lojas de amigos e o local do evento)",
+   "corpo_acrescenta": "revisão de 30/11: a Ju fala com ele amanhã.",
+   "responsavel": "Juliana",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "conversa feita com o app pronto, desconto combinado e a loja cadastrada como parceiro (com chave do local), antes de 13/12",
+   "status": "fazendo"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "publicar os primeiros posts do folga! no Instagram",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "corpo_acrescenta": "pós-hackathon (21/11): fica pra semana que vem.",
+   "prazo": "2026-12-04"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "fechar a arte final dos brindes físicos",
+   "prioridade": "media",
+   "reaproveita": true,
+   "corpo_acrescenta": "revisão de 30/11: logo depois do app nas lojas, pra dar tempo de imprimir.",
+   "prazo": "2026-12-03",
+   "status": "aberta"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "mandar imprimir os brindes físicos e acompanhar a produção",
+   "prioridade": "media",
+   "reaproveita": true,
+   "prazo": "2026-12-08",
+   "status": "aberta"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refinar o mapa",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "corpo_acrescenta": "revisão de 30/11: ainda falta refinar; prazo novo pra fechar o app.",
+   "prazo": "2026-12-01",
+   "responsavel": "Larissa",
+   "titulo_original": "fluxo região: mapa → marcador → cartão do evento → salvar na agenda",
+   "definicao_pronto": "mapa no visual novo, com marcadores e cartão do programa, usável em 360 e 390, e o atalho de bairro afastado abrindo o mapa filtrado",
+   "status": "fazendo"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar o pipeline e subir o acervo de locais culturais",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-04",
+   "definicao_pronto": "pipeline revisado e rodando, o acervo de locais culturais no banco e aprovado na curadoria, e o log dos recusados gravando",
+   "corpo": "pós-hackathon (21/11): logo depois do pagamento, que vem antes (pedido da Juliana em 21/11).",
+   "comeca_em": "2026-11-30",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: subir o material de eventos e locais culturais que a Vivi já tem, como ela combinou."
+  },
+  {
+   "projeto": "folga",
+   "titulo_original": "perfil e conta: login, dados e saldo de créditos",
+   "titulo": "refinar o perfil",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "reaproveita": true,
+   "definicao_pronto": "perfil no visual novo, com login, conta e folga+, em 360 e 390",
+   "corpo_acrescenta": "revisão de 30/11: ainda falta refinar; prazo novo pra fechar o app.",
+   "status": "fazendo"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refazer o componente de notificações",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "componente de notificações no visual novo (lista, novidade nova, convite de check-in, vazio), em 360 e 390",
+   "corpo": "pós-hackathon (21/11): uma das que mais precisa de mexida; o convite do check-in chega como novidade (2026-11-20-1009-lari).",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: ainda não saiu."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refinar a home",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "home no visual final em 360 e 390, sem nada atrás da barra nem do selo flutuante",
+   "corpo": "pós-hackathon (21/11): a primeira versão do mural saiu no hackathon; agora é refinar.",
+   "reaproveita": true,
+   "status": "fazendo",
+   "corpo_acrescenta": "revisão de 30/11: ainda falta refinar; prazo novo pra fechar o app."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refinar a agenda",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "agenda e recordações no visual final em 360 e 390, com o estado vazio",
+   "corpo": "pós-hackathon (21/11): a primeira versão do mural no tempo saiu no hackathon; agora é refinar.",
+   "reaproveita": true,
+   "status": "fazendo",
+   "corpo_acrescenta": "revisão de 30/11: ainda falta refinar; prazo novo pra fechar o app."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refinar o catálogo",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "catálogo no visual final em 360 e 390, com filtros e as páginas dos D",
+   "corpo": "pós-hackathon (21/11): a primeira versão saiu no hackathon (2026-11-20-0836-equipe); agora é refinar.",
+   "reaproveita": true,
+   "status": "fazendo",
+   "corpo_acrescenta": "revisão de 30/11: ainda falta refinar; prazo novo pra fechar o app."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar a copy do app e subir as mudanças",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-11-26",
+   "definicao_pronto": "textos de todas as telas revisados pela voz do folga e as mudanças no ar na homologacao antes do envio ao Google",
+   "corpo": "pós-hackathon (21/11): inclui os textos de meus brindes, da tela de assinar e das notificações.",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "pergunta dos 3 D's no primeiro login (se der tempo)",
+   "responsavel": "Juliana",
+   "prioridade": "baixa",
+   "prazo": "2026-12-06",
+   "definicao_pronto": "pergunta no primeiro login, com a resposta salva e usada só na primeira polaroide da home",
+   "corpo": "pós-hackathon (21/11): só se der tempo; não trava o lançamento.",
+   "reaproveita": true
+  },
+  {
+   "projeto": "folga",
+   "titulo": "subir pra main o que está na homologacao",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "pull request da homologacao pra main mesclado pela conta moldura e querofolga.com com a versão atual da hml",
+   "corpo": "revisão de 23/11: no lugar das migrações pendentes. a Vercel só publica o que a conta moldura ou a do Claude mesclam (2026-11-19-1828-lari-5).",
+   "espera": "testar o pacote no celular e fazer os ajustes",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: depois do teste e da auditoria."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "deixar o mapa funcional",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-11-26",
+   "definicao_pronto": "o mapa carrega os programas com marcador e cartão, os filtros funcionam e o atalho de bairro afastado abre o mapa filtrado, no site e no app",
+   "corpo": "revisão de 23/11: a Lari cuida do visual (refinar o mapa); aqui é fazer funcionar.",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar o pipeline para as regras de atualização de datas funcionarem",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "definicao_pronto": "o pipeline atualiza datas, dias e encerramento dos programas como manda a regra, sem evento em dia errado nem programa vencido no catálogo",
+   "corpo": "revisão de 23/11: só a parte de datas; a revisão geral e o acervo de locais culturais continuam na semana que vem.",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: continua com a Vivi."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "configurar o pacote da Apple para subir na loja",
+   "responsavel": "Juliana",
+   "prioridade": "media",
+   "prazo": "2026-12-02",
+   "definicao_pronto": "projeto do iPhone configurado (identificador, assinatura, ícones e permissões) e pronto pra gerar o build e enviar ao TestFlight assim que a conta sair",
+   "corpo": "revisão de 23/11: depende da conta da Apple; quem compila no Mac é a Ju.",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: passa pra Ju, que compila no Mac."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "montar a tela de onboarding com o miniformulário",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "onboarding no primeiro acesso com o miniformulário, em 360 e 390, com pular, enviar e o estado de carregando",
+   "corpo": "revisão de 23/11: conversa com a pergunta dos 3 D's no primeiro login (Ju, se der tempo): as duas podem virar uma só.",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: ainda não saiu."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "montar os documentos pra subir nas lojas (ficha, segurança dos dados, classificação, política e conta de teste)",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "corpo_acrescenta": "revisão de 30/11: deve ficar com a Ju. ainda não foi feito; é o que segura o envio.",
+   "responsavel": "Juliana",
+   "prazo": "2026-12-01",
+   "titulo_original": "escrever a ficha do app no Google Play (descrição, prints, link da política)",
+   "definicao_pronto": "no Play Console e no App Store Connect: ficha (descrição, prints, ícone), formulário de segurança dos dados, classificação etária, link da política de privacidade e dos termos, e uma conta de teste pra quem revisa o app",
+   "status": "aberta"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "auditoria do banco, de segurança e dos requisitos das lojas antes do envio",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "banco revisado (permissões de cada tabela, chaves, o que fica exposto), segurança do app conferida (login, pagamento, dados da pessoa, excluir a conta) e uma lista dos requisitos do Google e da Apple marcada item por item, com o que falta corrigido antes do envio",
+   "corpo": "revisão de 27/11: pra o pacote subir sem risco de ser recusado. a Ju ainda fala com a Vivi; se for preciso, a Ju assume uma parte.",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: com a Vivi: revisão do banco, revisão de segurança e revisão dos pacotes, pra subir as cascas novas sem risco de recusa."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar as cores, os ícones e os componentes e aplicar em todas as telas",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": null,
+   "definicao_pronto": "cores revistas, ícones novos e componentes no lugar dos soltos, aplicados em todas as telas em 360 e 390",
+   "corpo": "revisão de 27/11: a Lari está fazendo isso ao mesmo tempo em todas as páginas; os refinos de cada tela andam junto.",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "montar a proposta da landing",
+   "responsavel": "Larissa",
+   "prioridade": "media",
+   "prazo": null,
+   "definicao_pronto": "proposta da landing pronta pra Ju e a Vivi revisarem",
+   "corpo": "revisão de 27/11: a Lari revisou a landing e está montando a proposta.",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "refinar a tela de meus brindes",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "meus brindes no visual final, com os componentes novos, em 360 e 390",
+   "corpo": "revisão de 27/11: a tela subiu; agora é refinar.",
+   "reaproveita": true,
+   "status": "fazendo",
+   "corpo_acrescenta": "revisão de 30/11: ainda falta refinar; prazo novo pra fechar o app."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "subir mais conteúdo pela curadoria",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-04",
+   "definicao_pronto": "mais programas e lugares aprovados na curadoria e no ar no catálogo",
+   "corpo": "revisão de 27/11: a Vivi está trabalhando na curadoria pra subir mais conteúdo.",
+   "reaproveita": true,
+   "status": "fazendo"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "testar o pacote no celular e fazer os ajustes",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "app de teste aberto em Android de verdade, problemas anotados e corrigidos na homologacao",
+   "corpo": "revisão de 27/11: a equipe abre o app de teste no celular, testa e ajusta antes de subir pra produção e mandar pra loja.",
+   "espera": "montar o pacote de teste do app pro Google Play",
+   "reaproveita": true,
+   "status": "aberta",
+   "corpo_acrescenta": "revisão de 30/11: com a Vivi."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "comprar o que precisa pro evento",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": null,
+   "definicao_pronto": "compras do evento feitas",
+   "corpo": "revisão de 27/11: tudo comprado.",
+   "reaproveita": true,
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "montar o pacote de teste do app pro Google Play",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "corpo_acrescenta": "revisão de 30/11: pacote de teste no Google Play.",
+   "responsavel": "Viviane",
+   "prazo": "2026-11-27",
+   "titulo_original": "gerar a versão assinada e testar em celular real",
+   "definicao_pronto": "pacote do Android gerado e liberado num teste interno do Google Play, pra equipe instalar no celular",
+   "status": "concluida"
+  },
+  {
+   "projeto": "folga",
+   "titulo": "criar o app de produção no Play Console",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-01",
+   "definicao_pronto": "app \"folga\" (querofolga.com, com.querofolga.app) criado no Play Console, com a assinatura do folga+ configurada nele também",
+   "corpo": "revisão de 30/11: o de homologação já existe; falta o de produção pra receber o pacote final.",
+   "corpo_acrescenta": "revisão de 30/11: o de homologação já existe; falta o de produção pra receber o pacote final.",
+   "status": "aberta",
+   "reaproveita": true
+  },
+  {
+   "projeto": "folga",
+   "titulo": "configurar a cobrança da Apple para o folga+",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "definicao_pronto": "assinatura do folga+ criada no App Store Connect, a R$ 27,90, e compra de teste feita no iPhone",
+   "corpo": "revisão de 30/11: Google e Mercado Pago já estão; falta a Apple.",
+   "corpo_acrescenta": "revisão de 30/11: Google e Mercado Pago já estão; falta a Apple.",
+   "status": "aberta",
+   "reaproveita": true
+  },
+  {
+   "projeto": "folga",
+   "titulo": "levantar custos de Supabase, Vercel e GitHub e recomendar os planos",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "definicao_pronto": "comparação dos planos pagos (o que cada um destrava, quanto custa por mês e o risco de seguir no gratuito no lançamento) e uma recomendação pra equipe decidir",
+   "corpo": "revisão de 30/11: decisão em aberto: pagar Supabase, Vercel ou os dois. a Vivi levanta e indica a melhor opção.",
+   "corpo_acrescenta": "revisão de 30/11: decisão em aberto: pagar Supabase, Vercel ou os dois. a Vivi levanta e indica a melhor opção.",
+   "status": "aberta",
+   "reaproveita": true
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar o app de ponta a ponta até o lançamento (Juliana)",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-12",
+   "definicao_pronto": "todo dia útil até 12/12, uma rodada no app (no celular e no computador) e cada bug ou pendência anotado na lista de bugs do folga-app",
+   "corpo": "revisão de 30/11: a equipe está revisando pouco o app; até o evento, cada uma faz uma rodada por dia e anota o que achar.",
+   "corpo_acrescenta": "revisão de 30/11: a equipe está revisando pouco o app; até o evento, cada uma faz uma rodada por dia e anota o que achar.",
+   "status": "fazendo",
+   "reaproveita": true
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar o app de ponta a ponta até o lançamento (Larissa)",
+   "responsavel": "Larissa",
+   "prioridade": "alta",
+   "prazo": "2026-12-12",
+   "definicao_pronto": "todo dia útil até 12/12, uma rodada no app (no celular e no computador) e cada bug ou pendência anotado na lista de bugs do folga-app",
+   "corpo": "revisão de 30/11: a equipe está revisando pouco o app; até o evento, cada uma faz uma rodada por dia e anota o que achar.",
+   "corpo_acrescenta": "revisão de 30/11: a equipe está revisando pouco o app; até o evento, cada uma faz uma rodada por dia e anota o que achar.",
+   "status": "fazendo",
+   "reaproveita": true
+  },
+  {
+   "projeto": "folga",
+   "titulo": "revisar o app de ponta a ponta até o lançamento (Viviane)",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-12",
+   "definicao_pronto": "todo dia útil até 12/12, uma rodada no app (no celular e no computador) e cada bug ou pendência anotado na lista de bugs do folga-app",
+   "corpo": "revisão de 30/11: a equipe está revisando pouco o app; até o evento, cada uma faz uma rodada por dia e anota o que achar.",
+   "corpo_acrescenta": "revisão de 30/11: a equipe está revisando pouco o app; até o evento, cada uma faz uma rodada por dia e anota o que achar.",
+   "status": "fazendo",
+   "reaproveita": true
+  }
+ ]
+}
