@@ -12,6 +12,7 @@ import { Icone } from "./Icone";
 import { BotoesReacao } from "./BotoesReacao";
 import { FormItem } from "./FormItem";
 import { IssoPodeAjudar } from "./IssoPodeAjudar";
+import { Comentarios } from "./Comentarios";
 
 type Props = {
   id: string;
@@ -153,6 +154,8 @@ export function DetalheItem({ id, euId, projetos, pessoas, onFechar }: Props) {
       )}
 
       {tarefa && <IssoPodeAjudar itemId={item.id} />}
+
+      {tarefa && <Comentarios itemId={item.id} euId={euId} />}
 
       <div className="linha" style={{ marginTop: 8 }}>
         {tarefa && item.status === "aberta" && <button className="btn acento" disabled={ocupada} onClick={() => mudarStatus("fazendo")}>começar</button>}
