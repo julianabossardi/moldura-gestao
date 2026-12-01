@@ -1,0 +1,189 @@
+{
+ "_leia": "01/12: tudo do app na hml está feito; faltam os passos do app de produção nas lojas (Google e Apple). as que já existem são renomeadas e atualizadas; as outras entram. meta: tudo até 02/12, envio pra revisão incluído. [dev] = Viviane. rodar primeiro com --simular.",
+ "tarefas": [
+  {
+   "projeto": "folga",
+   "titulo": "testar o pacote no celular e fazer os ajustes",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida",
+   "corpo_acrescenta": "01/12: feito na hml."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "configurar a cobrança da Apple para o folga+",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "status": "concluida",
+   "corpo_acrescenta": "01/12: feito na hml (sandbox). a produção segue em 'Apple: criar app de produção e assinatura'."
+  },
+
+  {
+   "projeto": "folga",
+   "titulo": "testar o cancelamento do folga+ na hml",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "definicao_pronto": "cancelamento testado no iPhone e no Android: cancelar pelo folga+ e pela tela da loja, e o app mostrando a renovação desligada",
+   "corpo": "01/12 · pagamentos nas lojas, sem app finalizado (~20min): iPhone (folga hml via Xcode, conta sandbox) e Android (Teste interno, conta de teste): tocar em cancelar no folga+, cancelar pela tela da loja e conferir que o app mostra a renovação desligada (no sandbox da Apple a renovação é a cada 5 min; no Google, a cada poucos minutos)."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "decidir as pendências de aprovação das lojas",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "definicao_pronto": "as três decisões registradas no DECISOES.md e numa issue \"decisao\", e passadas para a dev",
+   "corpo": "01/12 · pagamentos nas lojas, sem app finalizado (~30min): (1) \"Entrar com a Apple\" ao lado do login com Google (regra 4.8); (2) texto da tela do folga+ dentro dos apps, sem mencionar Mercado Pago; (3) países de distribuição (sugestão: só Brasil)."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "ajustar o app para as regras das lojas",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "espera": "decidir as pendências de aprovação das lojas",
+   "definicao_pronto": "tela do folga+ no Android e no iOS mostrando só a compra pela loja; \"Entrar com a Apple\" funcionando, se aprovado; project.pbxproj (Team Moldura) conferido na homologacao",
+   "corpo": "01/12 · pagamentos nas lojas, sem app finalizado (tempo a estimar): garantir que a tela do folga+ no Android e no iOS mostre só a compra pela loja; implementar \"Entrar com a Apple\", se aprovado (código + Supabase + capability no Xcode); conferir se o project.pbxproj (Team Moldura) já entrou na homologacao."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "Google: criar o app de produção e subir o build",
+   "titulo_original": "criar o app de produção no Play Console",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "definicao_pronto": "app \"folga\" (gratuito) criado no Play Console, AAB assinado no Teste interno com a lista equipe folga e os e-mails no Teste de licença",
+   "corpo_acrescenta": "01/12 · pagamentos nas lojas, sem app finalizado (~40min): criar app \"folga\" (gratuito) no Play Console; npm run sync:producao; gerar AAB assinado no Android Studio (chave de upload em folga-chaves); subir no Teste interno com a lista equipe folga; adicionar e-mails no Teste de licença."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "Google: configurar a assinatura e as integrações do app folga",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "espera": "Google: criar o app de produção e subir o build",
+   "definicao_pronto": "assinatura folga_mais_mensal ativa a R$ 27,90, conta de serviço folga-pagamentos com acesso ao app, notificações em tempo real ligadas e conta bancária verificada",
+   "corpo": "01/12 · pagamentos nas lojas, sem app finalizado (~30min): criar assinatura folga_mais_mensal com plano mensal a R$ 27,90 e ativar; dar acesso da conta de serviço folga-pagamentos ao app folga (ver app, dados financeiros, pedidos e assinaturas); ativar notificações em tempo real com projects/querofolga/topics/folga-play; conferir a verificação da conta bancária."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "Apple: criar o app de produção e a assinatura",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "definicao_pronto": "identificador com.querofolga.app registrado, app \"folga!\" criado no App Store Connect com o grupo folga+ e a assinatura folga_mais_mensal (1 mês, R$ 27,90, pt-BR), e as URLs de avisos configuradas",
+   "corpo": "01/12 · pagamentos nas lojas, sem app finalizado (~30min): registrar o identificador com.querofolga.app (+ Sign in with Apple, se decidido); criar o app \"folga!\" no App Store Connect; criar o grupo folga+ e a assinatura folga_mais_mensal (1 mês, R$ 27,90, nome e descrição em pt-BR); configurar as URLs de avisos (produção e sandbox) para https://querofolga.com/api/folgamais/apple."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "Apple: gerar o build de produção e subir no TestFlight",
+   "titulo_original": "configurar o pacote da Apple para subir na loja",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "espera": "Apple: criar o app de produção e a assinatura",
+   "definicao_pronto": "build de produção (com.querofolga.app, Team Moldura) processado no TestFlight e com testadores adicionados",
+   "corpo_acrescenta": "01/12 · pagamentos nas lojas, sem app finalizado (~30min): npm run sync:producao; abrir no Xcode, conferir Team e Bundle com.querofolga.app; Product → Archive → Distribute → App Store Connect; aguardar o processamento no TestFlight e adicionar testadores."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "preparar os textos e links das fichas das lojas",
+   "titulo_original": "revisar o texto da ficha do app nas lojas",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "pai": "montar os documentos pra subir nas lojas (ficha, segurança dos dados, classificação, política e conta de teste)",
+   "definicao_pronto": "descrição curta e longa, palavras-chave (Apple), categoria, URL da política de privacidade, URL de suporte e e-mail de contato prontos, na voz do folga, e uma conta de teste (login e senha) para os revisores",
+   "corpo_acrescenta": "01/12 · pagamentos nas lojas, sem app finalizado (~30min): descrição curta e longa, palavras-chave (Apple), categoria, URL da política de privacidade, URL de suporte, e-mail de contato; criar uma conta de teste (login e senha) para os revisores."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "preparar as imagens das fichas das lojas",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "pai": "montar os documentos pra subir nas lojas (ficha, segurança dos dados, classificação, política e conta de teste)",
+   "espera": "ajustar o app para as regras das lojas",
+   "definicao_pronto": "ícone 512×512 e imagem de destaque 1024×500 (Google), prints de celular para o Google e para iPhone (1290×2796), já com a versão final da tela do folga+",
+   "corpo": "01/12 · pagamentos nas lojas, sem app finalizado (~40min): ícone 512×512 (Google), imagem de destaque 1024×500 (Google), prints de celular para o Google e para iPhone (1290×2796), já com a versão final da tela do folga+."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "preencher os formulários do Google Play",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "pai": "montar os documentos pra subir nas lojas (ficha, segurança dos dados, classificação, política e conta de teste)",
+   "espera": "preparar as imagens das fichas das lojas",
+   "definicao_pronto": "classificação de conteúdo, público-alvo, segurança dos dados, anúncios, acesso ao app (conta de teste) e ficha da loja com textos e imagens preenchidos no Play Console",
+   "corpo": "01/12 · pagamentos nas lojas, sem app finalizado (~30min): classificação de conteúdo, público-alvo, segurança dos dados, anúncios, acesso ao app (conta de teste), ficha da loja com textos e imagens."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "preencher os formulários da App Store",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "pai": "montar os documentos pra subir nas lojas (ficha, segurança dos dados, classificação, política e conta de teste)",
+   "espera": "preparar as imagens das fichas das lojas",
+   "definicao_pronto": "etiqueta de privacidade, classificação etária, página do app com textos e prints, informações para revisão (contato + conta de teste) e países de distribuição preenchidos no App Store Connect",
+   "corpo": "01/12 · pagamentos nas lojas, sem app finalizado (~30min): etiqueta de privacidade, classificação etária, página do app com textos e prints, informações para revisão (contato + conta de teste), países de distribuição."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "montar os documentos pra subir nas lojas (ficha, segurança dos dados, classificação, política e conta de teste)",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "corpo_acrescenta": "01/12: quebrada em quatro: textos e links, imagens, formulários do Google Play e formulários da App Store."
+  },
+
+  {
+   "projeto": "folga",
+   "titulo": "publicar o código de pagamento na produção",
+   "titulo_original": "subir pra main o que está na homologacao",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "espera": "ajustar o app para as regras das lojas",
+   "definicao_pronto": "homologacao mesclada na main e no ar em querofolga.com; se algo mudou em apps/mobile, builds novos da casca (versionCode e número de build acima) nas duas lojas",
+   "corpo_acrescenta": "01/12 · pagamentos nas lojas, com app finalizado (~30min): mergear na main; se algo mudou em apps/mobile, gerar builds novos da casca (subir o versionCode e o número de build) e subir nas duas lojas."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "ligar os avisos de produção e testar as compras",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "espera": "publicar o código de pagamento na produção",
+   "definicao_pronto": "entrega Pub/Sub folga-play-prod ligada, compra e cancelamento testados nos apps de produção (Teste interno e TestFlight) e a captura de revisão da assinatura Apple trocada pela tela do folga+ sem Mercado Pago",
+   "corpo": "01/12 · pagamentos nas lojas, com app finalizado (~40min): criar a entrega Pub/Sub folga-play-prod → https://querofolga.com/api/folgamais/google?token=SENHA_PRODUCAO; testar compra e cancelamento nos apps de produção (Teste interno + TestFlight); trocar a captura de revisão da assinatura Apple pela tela do folga+ sem Mercado Pago."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "enviar os apps para revisão nas lojas",
+   "titulo_original": "enviar o app ao Google Play (Apple quando a conta sair)",
+   "responsavel": "Juliana",
+   "prioridade": "alta",
+   "prazo": "2026-12-02",
+   "reaproveita": true,
+   "espera": "ligar os avisos de produção e testar as compras",
+   "definicao_pronto": "Google: versão promovida para Produção e enviada; Apple: versão enviada junto com a assinatura folga_mais_mensal; as duas em análise",
+   "corpo_acrescenta": "01/12 · pagamentos nas lojas, com app finalizado (~30min, meta: até 02/12): Google: promover a versão para Produção e enviar. Apple: enviar a versão junto com a assinatura folga_mais_mensal. Depois, acompanhar as revisões e responder possíveis recusas (segue em 'acompanhar a revisão das lojas e resolver pendências')."
+  }
+ ]
+}

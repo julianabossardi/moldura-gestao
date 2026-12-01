@@ -1,0 +1,47 @@
+{
+ "_leia": "tarefas de 01/12 pra Vivi. três já vêm da revisão de 30/11 (pipeline de datas, auditoria das lojas, custos de Supabase e Vercel) e só ganham a anotação de hoje; as outras duas entram. aplicar depois da 2026-11-30-revisao-lancamento.json. rodar primeiro com --simular.",
+ "tarefas": [
+  {
+   "projeto": "folga",
+   "titulo": "revisar o pipeline para as regras de atualização de datas funcionarem",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "corpo_acrescenta": "01/12: ver o pipeline de dados e atualizar o que está antigo com o events_days."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "auditoria do banco, de segurança e dos requisitos das lojas antes do envio",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "corpo_acrescenta": "01/12: aplicar a skill de revisão da Apple e do Google nos apps. dá pra fazer já, sem os ajustes finais de tela, porque boa parte é do que está por trás."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "levantar custos de Supabase, Vercel e GitHub e recomendar os planos",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "corpo_acrescenta": "01/12: decidir a assinatura do Supabase e da Vercel: se vamos pagar os dois ou um só."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "garantir que a casca dos apps tem componentes reais de mobile",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "definicao_pronto": "cascas do Android e do iPhone com recursos nativos de verdade (não só o site aberto numa janela), pra passar na revisão das lojas",
+   "corpo": "01/12: a Apple e o Google recusam app que é só um site embrulhado; a casca precisa ter componentes reais de mobile."
+  },
+  {
+   "projeto": "folga",
+   "titulo": "conferir e otimizar o fluxo de salvar e carregar imagens",
+   "responsavel": "Viviane",
+   "prioridade": "alta",
+   "reaproveita": true,
+   "definicao_pronto": "fluxo de salvar imagens e de carregá-las no app conferido, com o que estiver errado corrigido e o carregamento otimizado",
+   "corpo": "01/12: conferir se o salvar e o carregar das imagens estão ok e otimizar."
+  }
+ ]
+}
